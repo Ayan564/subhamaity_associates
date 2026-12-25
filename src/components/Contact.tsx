@@ -10,7 +10,10 @@ import {
   AlertCircle,
   Loader2,
   Navigation,
+  MessageSquare,
+  ShieldCheck,
 } from "lucide-react";
+import { siteConfig, getWhatsAppUrl } from "@/lib/siteConfig";
 
 export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -18,12 +21,15 @@ export default function Contact() {
     "idle" | "success" | "error"
   >("idle");
 
+  const whatsappUrl = getWhatsAppUrl();
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
     setIsSubmitting(true);
     setSubmitStatus("idle");
 
-    const formData = new FormData(e.currentTarget);
+    const formData = new FormData(form);
     formData.append(
       "access_key",
       process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "",
@@ -38,11 +44,11 @@ export default function Contact() {
 
       if (data.success) {
         setSubmitStatus("success");
-        e.currentTarget.reset();
+        form.reset();
       } else {
         setSubmitStatus("error");
       }
-    } catch (error) {
+    } catch {
       setSubmitStatus("error");
     } finally {
       setIsSubmitting(false);
@@ -52,102 +58,135 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="py-20 bg-slate-900 text-slate-300 relative overflow-hidden"
+      className="py-16 sm:py-24 bg-[#07162B] text-slate-300 relative overflow-hidden border-t border-white/10"
     >
-      {/* Background Glow Effect */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="pointer-events-none absolute -bottom-32 left-1/2 -translate-x-1/2 w-[780px] h-[320px] bg-[#0E4D7B]/20 rounded-full blur-3xl" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Top Grid: Info & Form */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-16">
-          {/* Left Column: Contact Information */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 mb-14">
+          {/* Contact Details */}
           <div className="space-y-8">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-emerald-400 bg-emerald-950 px-3 py-1 rounded-full border border-emerald-800">
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sky-300 bg-white/5 px-3.5 py-1.5 rounded-full border border-white/10">
                 Get In Touch
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-4 mb-4 tracking-tight">
                 Ready to Streamline Your Taxes?
               </h2>
               <p className="text-slate-400 text-base leading-relaxed max-w-md">
-                Whether you have a quick question about GST or need a
-                comprehensive financial consultation, our team is here to help.
+                Call, message on WhatsApp, email us, or visit our Satmile office
+                for GST, ITR, and business registration assistance.
               </p>
             </div>
 
-            <div className="space-y-6 pt-2">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
-                  <Phone className="w-5 h-5 text-emerald-400" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <a
+                href={siteConfig.phoneHref}
+                className="glass-panel-dark rounded-2xl p-5 hover:bg-white/[0.08] hover:border-sky-400/30 transition-all group"
+              >
+                <div className="w-10 h-10 rounded-xl bg-[#0E4D7B]/40 border border-sky-400/20 flex items-center justify-center mb-3">
+                  <Phone className="w-4 h-4 text-sky-300" />
                 </div>
-                <div>
-                  <h4 className="text-white font-bold text-lg">
-                    Call Us Directly
-                  </h4>
-                  <a
-                    href="tel:+917602077133"
-                    className="text-slate-400 hover:text-emerald-400 transition-colors mt-1 block"
-                  >
-                    +91 7602077133
-                  </a>
-                </div>
-              </div>
+                <p className="text-xs text-slate-400 mb-0.5">Call Directly</p>
+                <p className="text-white font-bold text-base group-hover:text-sky-300 transition-colors">
+                  {siteConfig.phoneDisplay}
+                </p>
+              </a>
 
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
-                  <Mail className="w-5 h-5 text-emerald-400" />
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass-panel-dark rounded-2xl p-5 hover:bg-emerald-900/25 hover:border-emerald-400/30 transition-all group"
+              >
+                <div className="w-10 h-10 rounded-xl bg-emerald-700/35 border border-emerald-400/25 flex items-center justify-center mb-3">
+                  <MessageSquare className="w-4 h-4 text-emerald-300" />
                 </div>
-                <div>
-                  <h4 className="text-white font-bold text-lg">
+                <p className="text-xs text-slate-400 mb-0.5">WhatsApp Chat</p>
+                <p className="text-white font-bold text-base group-hover:text-emerald-300 transition-colors">
+                  Start Instant Chat
+                </p>
+              </a>
+            </div>
+
+            <div className="space-y-4">
+              <div className="glass-panel-dark rounded-2xl p-5 flex items-start gap-4">
+                <div className="w-10 h-10 rounded-xl bg-[#0E4D7B]/40 border border-sky-400/20 flex items-center justify-center shrink-0">
+                  <Mail className="w-4 h-4 text-sky-300" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-white font-bold text-sm mb-0.5">
                     Email Address
-                  </h4>
+                  </h3>
                   <a
-                    href="mailto:subhamaityassociates@yahoo.com"
-                    className="text-slate-400 hover:text-emerald-400 transition-colors mt-1 block"
+                    href={siteConfig.emailHref}
+                    className="text-slate-300 hover:text-sky-300 transition-colors text-sm break-all"
                   >
-                    subhamaityassociates@yahoo.com
+                    {siteConfig.email}
                   </a>
                 </div>
               </div>
 
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
-                  <MapPin className="w-5 h-5 text-emerald-400" />
+              <div className="glass-panel-dark rounded-2xl p-5 flex items-start gap-4">
+                <div className="w-10 h-10 rounded-xl bg-[#0E4D7B]/40 border border-sky-400/20 flex items-center justify-center shrink-0">
+                  <MapPin className="w-4 h-4 text-sky-300" />
                 </div>
                 <div>
-                  <h4 className="text-white font-bold text-lg">Head Office</h4>
-                  <p className="text-slate-400 mt-1">
-                    1st Floor, Rik Das Bazaar, Near State Bank of India
+                  <h3 className="text-white font-bold text-sm mb-0.5">
+                    Head Office
+                  </h3>
+                  <p className="text-slate-300 text-sm leading-relaxed">
+                    {siteConfig.addressLine1}
                     <br />
-                    Satmile, Contai, Purba Medinipur, West Bengal 721401
+                    {siteConfig.addressLine2}
                   </p>
                 </div>
+              </div>
+
+              <div className="glass-panel-dark rounded-2xl px-5 py-3.5 flex items-center justify-between gap-3">
+                <span className="flex items-center gap-2 text-xs font-semibold text-slate-300">
+                  <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                  Registered GSTIN
+                </span>
+                <span className="text-sm font-bold text-white tracking-wider select-all">
+                  {siteConfig.gstin}
+                </span>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Contact Form */}
-          <div className="bg-white rounded-3xl p-8 sm:p-10 shadow-2xl relative text-slate-900">
-            <h3 className="text-2xl font-bold text-slate-900 mb-6">
+          {/* Contact Form — adapts to light or dark mode */}
+          <div className="bg-white/95 dark:bg-[#0C1D33]/92 backdrop-blur-xl rounded-3xl p-6 sm:p-10 shadow-2xl border border-white dark:border-white/12 text-slate-900 dark:text-slate-100">
+            <h3 className="text-2xl font-bold text-[#0B2545] dark:text-white mb-1.5">
               Send us a message
             </h3>
+            <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">
+              Share your query and our team will reach back shortly.
+            </p>
 
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-4">
               <input
                 type="hidden"
                 name="subject"
-                value="New Inquiry from Subhamaity Associates Website"
+                value={`New Inquiry from ${siteConfig.name} Website`}
               />
               <input
                 type="hidden"
                 name="from_name"
-                value="Subhamaity Associates System"
+                value={`${siteConfig.name} Website`}
+              />
+              <input
+                type="checkbox"
+                name="botcheck"
+                className="hidden"
+                tabIndex={-1}
+                autoComplete="off"
               />
 
               <div>
                 <label
                   htmlFor="name"
-                  className="block text-sm font-medium text-slate-700 mb-1"
+                  className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5"
                 >
                   Full Name
                 </label>
@@ -156,16 +195,16 @@ export default function Contact() {
                   name="name"
                   id="name"
                   required
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all"
-                  placeholder="John Doe"
+                  className="glass-input w-full px-4 py-3 rounded-xl text-base sm:text-sm text-slate-900 dark:text-slate-100"
+                  placeholder="Your full name"
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label
                     htmlFor="phone"
-                    className="block text-sm font-medium text-slate-700 mb-1"
+                    className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5"
                   >
                     Phone Number
                   </label>
@@ -174,14 +213,14 @@ export default function Contact() {
                     name="phone"
                     id="phone"
                     required
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all"
+                    className="glass-input w-full px-4 py-3 rounded-xl text-base sm:text-sm text-slate-900 dark:text-slate-100"
                     placeholder="+91 XXXXX XXXXX"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="email"
-                    className="block text-sm font-medium text-slate-700 mb-1"
+                    className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5"
                   >
                     Email Address
                   </label>
@@ -189,8 +228,8 @@ export default function Contact() {
                     type="email"
                     name="email"
                     id="email"
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all"
-                    placeholder="john@example.com"
+                    className="glass-input w-full px-4 py-3 rounded-xl text-base sm:text-sm text-slate-900 dark:text-slate-100"
+                    placeholder="you@example.com"
                   />
                 </div>
               </div>
@@ -198,7 +237,7 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="message"
-                  className="block text-sm font-medium text-slate-700 mb-1"
+                  className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5"
                 >
                   How can we help?
                 </label>
@@ -207,15 +246,15 @@ export default function Contact() {
                   id="message"
                   rows={4}
                   required
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all resize-none"
-                  placeholder="I am looking for assistance with..."
-                ></textarea>
+                  className="glass-input w-full px-4 py-3 rounded-xl text-base sm:text-sm text-slate-900 dark:text-slate-100 resize-none"
+                  placeholder="I need assistance with GST registration / ITR filing..."
+                />
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-4 rounded-xl transition-all disabled:opacity-70 disabled:cursor-not-allowed shadow-lg shadow-emerald-600/30"
+                className="w-full inline-flex items-center justify-center gap-2 h-12 bg-[#0B2545] hover:bg-[#0E4D7B] dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-[#061325] font-bold text-sm rounded-xl transition-all disabled:opacity-70 disabled:cursor-not-allowed shadow-[0_12px_28px_-10px_rgba(11,37,69,0.55)]"
               >
                 {isSubmitting ? (
                   <Loader2 className="w-5 h-5 animate-spin" />
@@ -228,17 +267,17 @@ export default function Contact() {
               </button>
 
               {submitStatus === "success" && (
-                <div className="flex items-center gap-2 p-4 bg-emerald-50 text-emerald-700 rounded-xl border border-emerald-200 text-sm font-medium">
+                <div className="flex items-center gap-2 p-3.5 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 rounded-xl border border-emerald-200 dark:border-emerald-400/25 text-sm font-medium">
                   <CheckCircle2 className="w-5 h-5 shrink-0" />
-                  <p>Message sent successfully! We will contact you soon.</p>
+                  <p>Message sent successfully. We will contact you soon.</p>
                 </div>
               )}
               {submitStatus === "error" && (
-                <div className="flex items-center gap-2 p-4 bg-red-50 text-red-700 rounded-xl border border-red-200 text-sm font-medium">
+                <div className="flex items-center gap-2 p-3.5 bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-300 rounded-xl border border-red-200 dark:border-red-400/25 text-sm font-medium">
                   <AlertCircle className="w-5 h-5 shrink-0" />
                   <p>
-                    Something went wrong. Please try calling or using WhatsApp
-                    instead.
+                    Could not submit right now. Please call or WhatsApp us
+                    directly.
                   </p>
                 </div>
               )}
@@ -246,59 +285,39 @@ export default function Contact() {
           </div>
         </div>
 
-        {/* 🌟 SWIGGY / ZOMATO STYLE CUSTOM MAP CONTAINER 🌟 */}
-        <div className="w-full h-96 sm:h-[450px] rounded-3xl overflow-hidden border border-slate-800 shadow-2xl relative group">
-          {/* The Google Map iframe */}
+        {/* Official Google Maps Embed */}
+        <div className="w-full h-[360px] sm:h-[430px] rounded-3xl overflow-hidden border border-white/10 shadow-2xl relative bg-slate-900">
           <iframe
-            src="https://maps.google.com/maps?q=QQH2+6P+Contai,+West+Bengal&t=&z=17&ie=UTF8&iwloc=near&output=embed"
+            src={siteConfig.mapsEmbedUrl}
             width="100%"
             height="100%"
             style={{ border: 0 }}
-            allowFullScreen={true}
+            allowFullScreen
             loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            title="Subhamaity Associates Office Location"
-            className="w-full h-full"
-          ></iframe>
+            referrerPolicy="strict-origin-when-cross-origin"
+            title={`${siteConfig.name} Office Location`}
+            className="w-full h-full dark:brightness-90 dark:contrast-105"
+          />
 
-          {/* 🌟 CUSTOM THEMED BRAND PIN MARKER OVERLAY (Center of Map) 🌟 */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-10 flex flex-col items-center">
-            <div className="relative flex items-center justify-center">
-              {/* Pulsing ring matching theme */}
-              <div className="absolute w-14 h-14 bg-emerald-500 rounded-full animate-ping opacity-75"></div>
-              {/* Core Pin Icon */}
-              <div className="relative w-11 h-11 bg-slate-900 border-2 border-emerald-400 rounded-full flex items-center justify-center shadow-2xl">
-                <MapPin className="w-6 h-6 text-emerald-400" />
-              </div>
-            </div>
-            {/* Custom Label Tag */}
-            <div className="mt-2.5 bg-slate-900/95 text-white text-xs font-bold px-3.5 py-1.5 rounded-xl border border-emerald-500/50 shadow-2xl whitespace-nowrap backdrop-blur-md flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              Subhamaity Associates Head Office
-            </div>
-          </div>
-
-          {/* Floating App-Like Card Overlay at Bottom Left */}
-          <div className="absolute bottom-6 left-6 right-6 sm:right-auto sm:max-w-sm bg-slate-900/95 backdrop-blur-md p-6 rounded-2xl border border-slate-700 shadow-2xl flex items-center justify-between gap-4 z-20">
-            <div className="space-y-1">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-400 bg-emerald-950 px-2.5 py-0.5 rounded-full border border-emerald-800">
-                Exact Location
+          <div className="hidden sm:flex absolute bottom-6 left-6 max-w-md bg-[#061325]/88 backdrop-blur-xl p-5 rounded-2xl border border-white/15 shadow-2xl items-center justify-between gap-4 z-10">
+            <div className="space-y-1 min-w-0">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-sky-300">
+                Office Location
               </span>
-              <h4 className="text-white font-bold text-base mt-1">
-                Subhamaity Associates
+              <h4 className="text-white font-bold text-base truncate">
+                {siteConfig.name}
               </h4>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                1st Floor, Rik Das Bazaar, Near State Bank of India, Satmile,
-                Contai, Purba Medinipur, West Bengal 721401
+              <p className="text-xs text-slate-300 leading-relaxed">
+                {siteConfig.fullAddress}
               </p>
             </div>
 
             <a
-              href="https://maps.google.com/?q=QQH2+6P+Contai,+West+Bengal"
+              href={siteConfig.mapsDirectionsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-emerald-600 hover:bg-emerald-500 text-white p-3 rounded-xl transition-all shadow-lg shrink-0 flex items-center justify-center group-hover:scale-105"
-              aria-label="Open in Google Maps"
+              className="bg-[#0E4D7B] hover:bg-sky-700 text-white p-3 rounded-xl transition-all shadow-lg shrink-0 flex items-center justify-center"
+              aria-label="Open directions in Google Maps"
             >
               <Navigation className="w-5 h-5" />
             </a>

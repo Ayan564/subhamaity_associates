@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { servicesData } from "@/data/services";
+import { siteConfig, getWhatsAppUrl } from "@/lib/siteConfig";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -10,8 +11,12 @@ import {
   HelpCircle,
   MessageSquare,
   Layers,
+  Phone,
+  Mail,
+  ShieldCheck,
 } from "lucide-react";
 import Footer from "@/components/Footer";
+import BrandLogo from "@/components/BrandLogo";
 
 export async function generateStaticParams() {
   return servicesData.map((service) => ({
@@ -31,7 +36,9 @@ export default async function ServiceDetail({
     notFound();
   }
 
-  const whatsappUrl = `https://wa.me/917602077133?text=Hello%20Subhamaity%20Associates,%20I%20need%20assistance%20with%20${encodeURIComponent(service.title)}.`;
+  const whatsappUrl = getWhatsAppUrl(
+    `Hello ${siteConfig.name}, I need assistance with ${service.title}.`,
+  );
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -47,64 +54,62 @@ export default async function ServiceDetail({
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen text-slate-900 dark:text-slate-100">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <main className="pt-32 sm:pt-36 pb-20">
+      <main className="pt-28 sm:pt-32 pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-12 flex flex-col items-start">
+          <div className="mb-10 flex flex-col items-start">
             <Link
               href="/#services"
-              className="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-emerald-600 transition-colors mb-8 bg-white px-4 py-2 rounded-lg border border-slate-200 shadow-sm"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#0B2545] dark:text-slate-100 hover:text-[#0E4D7B] dark:hover:text-sky-300 transition-colors mb-7 bg-white/75 dark:bg-white/[0.06] backdrop-blur-md px-4 py-2 rounded-xl border border-white dark:border-white/12 shadow-xs"
             >
               <ArrowLeft className="w-4 h-4" /> Back to all services
             </Link>
 
-            <div className="mb-4">
-              <span className="text-xs font-bold uppercase tracking-widest text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
-                {service.category}
-              </span>
-            </div>
+            <span className="text-xs font-bold uppercase tracking-widest text-[#0E4D7B] dark:text-sky-300 bg-white/75 dark:bg-sky-400/10 px-3.5 py-1.5 rounded-full border border-[#0E4D7B]/15 dark:border-sky-400/20 mb-4">
+              {service.category}
+            </span>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B2545] dark:text-white tracking-tight">
               {service.title}
             </h1>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            <div className="lg:col-span-2 space-y-12">
-              <section className="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
-                <h2 className="text-2xl font-bold text-slate-900 mb-4">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+            <div className="lg:col-span-2 space-y-10">
+              <section className="glass-panel p-6 sm:p-8 rounded-3xl">
+                <h2 className="text-xl sm:text-2xl font-bold text-[#0B2545] dark:text-white mb-3">
                   Overview
                 </h2>
-                <p className="text-slate-600 leading-relaxed text-lg">
+                <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-base sm:text-lg">
                   {service.fullDescription}
                 </p>
               </section>
 
               {service.serviceTypes && service.serviceTypes.length > 0 && (
                 <section>
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="p-2 bg-indigo-100 text-indigo-600 rounded-lg">
-                      <Layers className="w-6 h-6" />
+                  <div className="flex items-center gap-3 mb-5">
+                    <div className="p-2.5 bg-white/80 dark:bg-white/[0.08] text-[#0E4D7B] dark:text-sky-300 rounded-xl border border-white dark:border-white/12 shadow-xs">
+                      <Layers className="w-5 h-5" />
                     </div>
-                    <h2 className="text-2xl font-bold text-slate-900">
-                      Types & Categories
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#0B2545] dark:text-white">
+                      Types &amp; Categories
                     </h2>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {service.serviceTypes.map((type, idx) => (
                       <div
                         key={idx}
-                        className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:border-emerald-200 transition-colors"
+                        className="glass-panel p-6 rounded-2xl hover:border-[#0E4D7B]/25 dark:hover:border-sky-400/30 transition-colors"
                       >
-                        <h4 className="text-lg font-bold text-slate-900 mb-2">
+                        <h3 className="text-base sm:text-lg font-bold text-[#0B2545] dark:text-white mb-2">
                           {type.name}
-                        </h4>
-                        <p className="text-sm text-slate-600 leading-relaxed">
+                        </h3>
+                        <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                           {type.description}
                         </p>
                       </div>
@@ -114,20 +119,22 @@ export default async function ServiceDetail({
               )}
 
               <section>
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="p-2 bg-blue-100 text-blue-600 rounded-lg">
-                    <FileText className="w-6 h-6" />
+                <div className="flex items-center gap-3 mb-5">
+                  <div className="p-2.5 bg-white/80 dark:bg-white/[0.08] text-[#0E4D7B] dark:text-sky-300 rounded-xl border border-white dark:border-white/12 shadow-xs">
+                    <FileText className="w-5 h-5" />
                   </div>
-                  <h2 className="text-2xl font-bold text-slate-900">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#0B2545] dark:text-white">
                     Required Documents
                   </h2>
                 </div>
-                <div className="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
-                  <ul className="space-y-4">
+                <div className="glass-panel p-6 sm:p-8 rounded-3xl">
+                  <ul className="space-y-3.5">
                     {service.documents.map((doc, idx) => (
                       <li key={idx} className="flex items-start gap-3">
-                        <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
-                        <span className="text-slate-700">{doc}</span>
+                        <CheckCircle2 className="w-5 h-5 text-teal-700 dark:text-emerald-400 shrink-0 mt-0.5" />
+                        <span className="text-slate-700 dark:text-slate-200 text-sm sm:text-base">
+                          {doc}
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -135,21 +142,22 @@ export default async function ServiceDetail({
               </section>
 
               <section>
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="p-2 bg-red-100 text-red-600 rounded-lg">
-                    <AlertTriangle className="w-6 h-6" />
+                <div className="flex items-center gap-3 mb-5">
+                  <div className="p-2.5 bg-white/80 dark:bg-white/[0.08] text-amber-700 dark:text-amber-400 rounded-xl border border-white dark:border-white/12 shadow-xs">
+                    <AlertTriangle className="w-5 h-5" />
                   </div>
-                  <h2 className="text-2xl font-bold text-slate-900">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#0B2545] dark:text-white">
                     Common Mistakes to Avoid
                   </h2>
                 </div>
-                <div className="bg-white p-8 rounded-3xl border border-red-100 shadow-sm relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-red-50 rounded-bl-full -z-10"></div>
-                  <ul className="space-y-4">
+                <div className="glass-panel p-6 sm:p-8 rounded-3xl border-amber-200/60 dark:border-amber-400/20">
+                  <ul className="space-y-3.5">
                     {service.mistakes.map((mistake, idx) => (
                       <li key={idx} className="flex items-start gap-3">
-                        <div className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0 mt-2.5"></div>
-                        <span className="text-slate-700">{mistake}</span>
+                        <span className="w-2 h-2 rounded-full bg-amber-600 dark:bg-amber-400 shrink-0 mt-2" />
+                        <span className="text-slate-700 dark:text-slate-200 text-sm sm:text-base">
+                          {mistake}
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -157,55 +165,84 @@ export default async function ServiceDetail({
               </section>
 
               <section>
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="p-2 bg-purple-100 text-purple-600 rounded-lg">
-                    <HelpCircle className="w-6 h-6" />
+                <div className="flex items-center gap-3 mb-5">
+                  <div className="p-2.5 bg-white/80 dark:bg-white/[0.08] text-[#0E4D7B] dark:text-sky-300 rounded-xl border border-white dark:border-white/12 shadow-xs">
+                    <HelpCircle className="w-5 h-5" />
                   </div>
-                  <h2 className="text-2xl font-bold text-slate-900">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#0B2545] dark:text-white">
                     Frequently Asked Questions
                   </h2>
                 </div>
                 <div className="space-y-4">
                   {service.faqs.map((faq, idx) => (
-                    <div
-                      key={idx}
-                      className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm"
-                    >
-                      <h4 className="text-lg font-bold text-slate-900 mb-2">
+                    <div key={idx} className="glass-panel p-6 rounded-2xl">
+                      <h3 className="text-base sm:text-lg font-bold text-[#0B2545] dark:text-white mb-2">
                         {faq.question}
-                      </h4>
-                      <p className="text-slate-600">{faq.answer}</p>
+                      </h3>
+                      <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {faq.answer}
+                      </p>
                     </div>
                   ))}
                 </div>
               </section>
             </div>
 
-            <div className="lg:col-span-1">
-              <div className="sticky top-32 bg-slate-900 rounded-3xl p-8 text-white shadow-xl border border-slate-800">
-                <h3 className="text-xl font-bold mb-2">
-                  Need help with {service.title}?
-                </h3>
-                <p className="text-slate-400 text-sm mb-8">
-                  Our experts are ready to assist you with fast processing and
-                  100% compliance.
-                </p>
+            {/* Sticky Glass Sidebar */}
+            <aside className="lg:col-span-1">
+              <div className="lg:sticky lg:top-24 bg-[#0B2545]/95 dark:bg-[#0D213A]/95 backdrop-blur-xl rounded-3xl p-6 sm:p-8 text-white shadow-2xl border border-white/10 space-y-5">
+                <div className="pb-4 border-b border-white/10">
+                  <BrandLogo variant="dark" size="compact" />
+                </div>
 
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-6 py-4 rounded-xl transition-all shadow-lg shadow-emerald-500/20 mb-4"
-                >
-                  <MessageSquare className="w-5 h-5" />
-                  <span>Chat on WhatsApp</span>
-                </a>
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-sky-300">
+                    Dedicated Assistance
+                  </span>
+                  <h3 className="text-xl font-bold mt-1">
+                    Need help with {service.title}?
+                  </h3>
+                  <p className="text-slate-300 text-sm mt-2 leading-relaxed">
+                    Reach our Contai office directly for checklist verification
+                    and guided filing.
+                  </p>
+                </div>
 
-                <p className="text-xs text-center text-slate-500">
-                  Usually replies within 15 minutes.
-                </p>
+                <div className="space-y-2.5">
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-600 text-white font-bold px-5 py-3.5 rounded-xl transition-all shadow-md"
+                  >
+                    <MessageSquare className="w-4 h-4" />
+                    <span>Chat on WhatsApp</span>
+                  </a>
+
+                  <a
+                    href={siteConfig.phoneHref}
+                    className="w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold px-5 py-3.5 rounded-xl transition-all"
+                  >
+                    <Phone className="w-4 h-4 text-sky-300" />
+                    <span>{siteConfig.phoneDisplay}</span>
+                  </a>
+                </div>
+
+                <div className="pt-4 border-t border-white/10 space-y-2.5 text-xs text-slate-300">
+                  <a
+                    href={siteConfig.emailHref}
+                    className="flex items-center gap-2 hover:text-white break-all"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-sky-300 shrink-0" />
+                    {siteConfig.email}
+                  </a>
+                  <p className="flex items-center gap-2 select-all">
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    GSTIN: {siteConfig.gstin}
+                  </p>
+                </div>
               </div>
-            </div>
+            </aside>
           </div>
         </div>
       </main>
